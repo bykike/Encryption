@@ -126,9 +126,18 @@ class CryptoVault(ctk.CTk):
         self._mode_label = ctk.CTkLabel(self, text="Modo: ENCRIPTAR", font=ctk.CTkFont(weight="bold"))
         self._mode_label.grid(row=5, column=0, pady=(0,8))
 
-        # Botón principal
-        self._run_btn = ctk.CTkButton(self, text="▶  EJECUTAR", height=48, command=self._run)
-        self._run_btn.grid(row=6, column=0, sticky="ew", padx=20)
+        # Botones accion
+        row_btns = ctk.CTkFrame(self, fg_color="transparent")
+        row_btns.grid(row=6, column=0, sticky="ew", padx=20)
+        row_btns.grid_columnconfigure(0, weight=1)
+        self._run_btn = ctk.CTkButton(row_btns, text="▶  EJECUTAR", height=48, command=self._run)
+        self._run_btn.grid(row=0, column=0, sticky="ew", padx=(0, 8))
+        ctk.CTkButton(
+            row_btns, text="✕  SALIR", height=48, width=110,
+            fg_color="#2A1A1A", hover_color="#4A2020",
+            text_color="#FF6B6B", border_color="#FF4757", border_width=1,
+            command=self.destroy,
+        ).grid(row=0, column=1)
 
         # Progreso
         self._progress = ctk.CTkProgressBar(self)
